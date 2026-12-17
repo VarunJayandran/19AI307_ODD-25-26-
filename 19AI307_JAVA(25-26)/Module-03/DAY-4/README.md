@@ -1,96 +1,80 @@
-# Ex.No:3(C) ABSTRACTION
+# Ex.No:3(D)    INTERFACE 
 
 ## QUESTION:
-Description:
-Create abstract class GameScore with method finalScore().
-Subclasses:
+You are programming bots that analyze weather data. Each bot must implement a common interface and give a prediction.
 
-ArcadeGame: score = baseScore + (level × 100)
 
-PuzzleGame: score = (attempts ≤ 3) ? 1000 - (attempts × 100) : 500
+ Bot Types:
+
+SunBot: Predicts "HOT" if temperature > 30, else "MODERATE".
+
+RainBot: Predicts "COLD" if temperature < 20, else "WARM".
 
 ## AIM:
-To write a Java program using an abstract class GameScore and implement the finalScore() method in its subclasses ArcadeGame and PuzzleGame to calculate the final game score based on different scoring rules using abstraction and method overriding.
+To write a Java program using an interface named WeatherBot that is implemented by the classes SunBot and RainBot to predict weather conditions based on the given temperature using interfaces and method overriding.
 
 ## ALGORITHM :
 1. Start the program.
 2. Import the Scanner class to accept input from the user.
-3. Create an abstract class named GameScore.
-4. Declare an abstract method finalScore() that returns an integer.
-5. Create a subclass named ArcadeGame that extends GameScore.
-6. Declare baseScore and level as instance variables in ArcadeGame.
-7. Define a constructor to initialize baseScore and level.
-8. Override the finalScore() method to calculate the score using baseScore + (level × 100).
-9. Create another subclass named PuzzleGame that extends GameScore.
-10. Declare attempts as an instance variable in PuzzleGame.
-11. Define a constructor to initialize attempts.
-12. Override the finalScore() method to calculate the score:
-    - If attempts <= 3, calculate 1000 - (attempts × 100).
-    - Otherwise, return 500.
-13. Define the main() method and create a Scanner object.
-14. Read the game choice from the user.
-15. If the choice is 1, read the base score and level, and create an ArcadeGame object.
-16. If the choice is 2, read the number of attempts and create a PuzzleGame object.
-17. Call the finalScore() method to calculate and display the final score.
-18. Close the Scanner object.
-19. Stop the program.
+3. Create an interface named WeatherBot.
+4. Declare a method predict(double temperature) in the interface to return a String prediction.
+5. Create a class named SunBot that implements the WeatherBot interface.
+6. Implement the predict() method in SunBot:
+   - If temperature is greater than 30, return "HOT".
+   - Otherwise, return "MODERATE".
+7. Create a class named RainBot that implements the WeatherBot interface.
+8. Implement the predict() method in RainBot:
+   - If temperature is less than 20, return "COLD".
+   - Otherwise, return "WARM".
+9. Define the main() method and create a Scanner object.
+10. Read the temperature and bot type from the user.
+11. If bot type is 1, create a SunBot object.
+12. Otherwise, create a RainBot object.
+13. Call the predict() method using the selected bot.
+14. Display the weather prediction.
+15. Stop the program.
 
 
 
 ## PROGRAM:
  ```
 /*
-Program to implement a Abstraction using Java
+Program to implement a Interface using Java
 Developed by: Varun JC
 RegisterNumber: 212224240179
 
 import java.util.Scanner;
-abstract class GameScore {
-    abstract int finalScore();
+interface WeatherBot {
+    String predict(double temperature);
 }
-class ArcadeGame extends GameScore {
-    private int baseScore;
-    private int level;
-    public ArcadeGame(int baseScore, int level) {
-        this.baseScore = baseScore;
-        this.level = level;
-    }
-    @Override
-    int finalScore() {
-        return baseScore + (level * 100);
+class SunBot implements WeatherBot {
+    public String predict(double temperature) {
+        if (temperature > 30) {
+            return "HOT";
+        }
+        return "MODERATE";
     }
 }
-
-class PuzzleGame extends GameScore {
-    private int attempts;
-    public PuzzleGame(int attempts) {
-        this.attempts = attempts;
-    }
-    @Override
-    int finalScore() {
-        return (attempts <= 3) ? 1000 - (attempts * 100) : 500;
+class RainBot implements WeatherBot {
+    public String predict(double temperature) {
+        if (temperature < 20) {
+            return "COLD";
+        }
+        return "WARM";
     }
 }
-
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        if (!scanner.hasNextInt()) return;
-        int choice = scanner.nextInt();
-        GameScore game = null;
-        if (choice == 1) {
-            int base = scanner.nextInt();
-            int level = scanner.nextInt();
-            game = new ArcadeGame(base, level);
+        Scanner sc = new Scanner(System.in);
+        double temperature = sc.nextDouble();
+        int botType = sc.nextInt();
+        WeatherBot bot;
+        if (botType == 1) {
+            bot = new SunBot();
+        } else {
+            bot = new RainBot();
         }
-        else if (choice == 2) {
-            int attempts = scanner.nextInt();
-            game = new PuzzleGame(attempts);
-        }
-        if (game != null) {
-            System.out.println(game.finalScore());
-        }
-        scanner.close();
+        System.out.println(bot.predict(temperature));
     }
 }
 */
@@ -99,9 +83,9 @@ public class Main {
 
 ## OUTPUT:
 
-<img width="802" height="378" alt="image" src="https://github.com/user-attachments/assets/1df26e2f-9bad-4f0c-bffb-31ab24eb3285" />
+<img width="566" height="350" alt="image" src="https://github.com/user-attachments/assets/a2b0588e-fdf7-419a-ad3f-02f0dff64aff" />
 
 
 ## RESULT:
 
-The Java program was successfully executed.
+The Java program was successfully executed
